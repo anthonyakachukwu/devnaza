@@ -28,7 +28,7 @@ This is a modern, responsive developer portfolio built with React and Vite. It s
 
 1. **Clone the repository:**
    ```sh
-   git clone https://github.com/codimaniac/devnaza.git
+   git clone https://github.com/AnthonyAkachukwu/devnaza.git
    cd dev-naza
    ```
 2. **Install dependencies:**
@@ -81,4 +81,4 @@ This project is licensed under the MIT License.
 
 ---
 
-Made with ❤️ by [codimaniac](https://github.com/codimaniac)
+Made with ❤️ by [Anthony Akachukwu](https://github.com/AnthonyAkachukwu)

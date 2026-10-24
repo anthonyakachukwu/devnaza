@@ -11,7 +11,7 @@
       { "tag": "EmailJS", "icon": "FaEnvelopeOpen" }
     ],
     "liveDemo": "https://devnaza.netlify.app/",
-    "code": "https://github.com/codimaniac/devnaza"
+    "code": "https://github.com/AnthonyAkachukwu/devnaza"
   },
   {
     "id": 2,
@@ -24,7 +24,7 @@
       { "tag": "JavaScript", "icon": "FaJs" }
     ],
     "liveDemo": "https://schedulemanage.netlify.app/",
-    "code": "https://github.com/codimaniac/To-Do-List"
+    "code": "https://github.com/AnthonyAkachukwu/To-Do-List"
   },
   {
     "id": 3,
@@ -39,7 +39,7 @@
       { "tag": "Firebase", "icon": "SiFirebase" }
     ],
     "liveDemo": "https://taskmanaager.netlify.app/",
-    "code": "https://github.com/codimaniac/Task-Management-App"
+    "code": "https://github.com/AnthonyAkachukwu/Task-Management-App"
   },
   {
     "id": 4,
@@ -54,7 +54,7 @@
       { "tag": "Node.js", "icon": "SiNodedotjs" }
     ],
     "liveDemo": "https://nextgen-nft-marketplace.netlify.app/",
-    "code": "https://github.com/codimaniac/NextGen-NFT-Marketplace"
+    "code": "https://github.com/AnthonyAkachukwu/NextGen-NFT-Marketplace"
   },
   {
     "id": 5,
@@ -70,6 +70,21 @@
       { "tag": "Netlify", "icon": "SiNetlify" }
     ],
     "liveDemo": "https://maglo-finance-gilt.netlify.app/",
-    "code": "https://github.com/codimaniac/maglo-finance"
+    "code": "https://github.com/AnthonyAkachukwu/maglo-finance"
+  },
+  {
+    "id": 6,
+    "title": "House of Neeya",
+    "description": "A responsive fashion e-commerce platform featuring product browsing, category filtering, shopping cart and wishlist functionality, secure authentication, and a streamlined shopping experience.",
+    "image": "/images/house-of-neeya-preview.png",
+    "tags": [
+      { "tag": "Next.js", "icon": "SiNextdotjs" },
+      { "tag": "React", "icon": "FaReact" },
+      { "tag": "TypeScript", "icon": "SiTypescript" },
+      { "tag": "Tailwind CSS", "icon": "SiTailwindcss" },
+      { "tag": "Supabase", "icon": "SiSupabase" }
+    ],
+    "liveDemo": "http://house-of-neeya.vercel.app/",
+    "code": "https://github.com/AnthonyAkachukwu/House-of-Neeya"
   }
 ]
