@@ -1,6 +1,7 @@
 
 import EngineeringApproach from "./sections/EngineeringApproach";
 import SelectedWorks from "./sections/SelectedWorks";
+import Footer from "./components/layout/Footer";
 import Navbar from "./components/layout/Navbar";
 import Experience from "./sections/Experience";
 import Education from "./sections/Education";
@@ -23,6 +24,7 @@ function App() {
         <TechStack />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }

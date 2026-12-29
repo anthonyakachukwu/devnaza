@@ -1,0 +1,149 @@
+
+import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+
+const currentYear = new Date().getFullYear();
+
+const footerLinks = [
+    { label: "About", href: "#about" },
+    { label: "Work", href: "#work" },
+    { label: "Approach", href: "#approach" },
+    { label: "Experience", href: "#experience" },
+    { label: "Education", href: "#education" },
+    { label: "Stack", href: "#stack" },
+    { label: "Contact", href: "#contact" },
+];
+
+const socialLinks = [
+    {
+        label: "GitHub",
+        href: "https://github.com/AnthonyAkachukwu",
+        icon: FaGithub,
+    },
+    {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/anthony-akachukwu/",
+        icon: FaLinkedin,
+    },
+    {
+        label: "Email",
+        href: "mailto:simplyanthony007@gmail.com",
+        icon: Mail,
+    },
+];
+
+function Footer() {
+    return (
+        <footer className="border-t border-border-soft bg-bg-soft">
+            <div className="container">
+                {/* Main footer content */}
+                <div className="grid gap-12 py-14 md:grid-cols-[1.3fr_0.7fr] md:py-20">
+                    {/* Brand and closing message */}
+
+                    <div className="max-w-md">
+                        {/* Brand */}
+                        <a
+                            href="#home"
+                            className="inline-flex font-display text-2xl font-bold tracking-tight text-text"
+                        >
+                            Dev. Naza<span className="text-accent">.</span>
+                        </a>
+
+                        {/* Main message */}
+                        <h2 className="mt-8  max-w-md font-display text-4xl font-semibold leading-[1.12] tracking-tight text-text md:text-5xl">
+                            Building thoughtful
+                            <span className="block text-accent">
+                                digital experiences.
+                            </span>
+                        </h2>
+
+                        {/* Supporting description */}
+                        <p className="mt-5 max-w-sm text-sm leading-7 text-text-muted">
+                            Frontend Engineer focused on React, Next.js, TypeScript,
+                            and creating useful, well-crafted web experiences.
+                        </p>
+
+                        {/* Call to action */}
+                        <a
+                            href="mailto:simplyanthony007@gmail.com"
+                            className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+                        >
+                            Let's connect
+                            <ArrowUpRight size={16} />
+                        </a>
+                    </div>
+
+
+                    {/* Navigation and social links */}
+                    <div className="grid grid-cols-2 gap-8">
+                        <div>
+                            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-text-subtle">
+                                Explore
+                            </h3>
+
+                            <ul className="mt-5 flex flex-col gap-4">
+                                {footerLinks.map((link) => (
+                                    <li key={link.href}>
+                                        <a
+                                            href={link.href}
+                                            className="footer-link text-sm"
+                                        >
+                                            {link.label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-text-subtle">
+                                Find me
+                            </h3>
+
+                            <ul className="mt-5 flex flex-col gap-4">
+                                {socialLinks.map((link) => {
+                                    const Icon = link.icon;
+
+                                    return (
+                                        <li key={link.label}>
+                                            <a
+                                                href={link.href}
+                                                target={link.label === "Email" ? undefined : "_blank"}
+                                                rel={
+                                                    link.label === "Email"
+                                                        ? undefined
+                                                        : "noopener noreferrer"
+                                                }
+                                                className="footer-link inline-flex items-center gap-2 text-sm"
+                                            >
+                                                <Icon size={15} />
+                                                {link.label}
+                                            </a>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Footer bottom */}
+                <div className="flex flex-col gap-4 border-t border-border-soft py-6 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-xs text-text-subtle">
+                        © {currentYear} Anthony Akachukwu. All rights reserved.
+                    </p>
+
+                    <a
+                        href="#home"
+                        className="inline-flex items-center gap-2 text-xs font-medium text-text-muted transition-colors hover:text-accent"
+                    >
+                        Back to top
+                        <ArrowUp size={14} />
+                    </a>
+                </div>
+            </div>
+        </footer>
+    );
+}
+
+export default Footer;

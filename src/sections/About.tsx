@@ -79,7 +79,7 @@ function About() {
               return (
                 <article
                   key={principle.title}
-                  className="surface grid gap-4 rounded-xl border border-border-soft p-6 transition-colors hover:border-border"
+                  className="surface grid rounded-xl border border-border-soft p-6 transition-colors hover:border-border"
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
