@@ -1,84 +1,75 @@
-# DevNaza Portfolio
+# React + TypeScript + Vite
 
-This is a modern, responsive developer portfolio built with React and Vite. It showcases skills, projects, and contact information in a clean, visually appealing layout.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Features
+Currently, two official plugins are available:
 
-- **Responsive Design:** Looks great on all devices.
-- **Component-Based:** Modular React components for easy maintenance.
-- **Dark/Light Theme Toggle:** Switch between light and dark modes.
-- **Project Showcase:** Displays projects with images and descriptions.
-- **Skills Section:** Categorized frontend, backend, and tools skills.
-- **Contact Form:** Simple form for visitors to reach out.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Demo
+## React Compiler
 
-![Portfolio Screenshot](public/images/dev-naza-portfolio.png)
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-[View Live Demo](https://devnaza.netlify.app/)
+## Expanding the ESLint configuration
 
-## Getting Started
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-### Prerequisites
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-- [Node.js](https://nodejs.org/) (v16 or higher recommended)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-### Installation
-
-1. **Clone the repository:**
-   ```sh
-   git clone https://github.com/AnthonyAkachukwu/devnaza.git
-   cd dev-naza
-   ```
-2. **Install dependencies:**
-   ```sh
-   npm install
-   # or
-   yarn install
-   ```
-3. **Start the development server:**
-   ```sh
-   npm run dev
-   # or
-   yarn dev
-   ```
-4. Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
-
-## Project Structure
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
 ```
-src/
-  components/      # Main layout and section components
-  ui/              # UI elements (buttons, cards, toggles, etc.)
-  assets/          # Images and static assets
-  App.jsx          # Main app component
-  main.jsx         # Entry point
-public/
-  images/          # Public images
+
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
 ```
-
-## Customization
-
-- Update your information, skills, and projects in the respective components and JSON files in `src/components/` and `src/ui/`.
-- Replace images in `public/images/` and `src/assets/images/` as needed.
-
-## Deployment
-
-To build for production:
-
-```sh
-npm run build
-# or
-yarn build
-```
-
-The output will be in the `dist/` folder. Deploy the contents of `dist/` to your preferred hosting service (e.g., Vercel, Netlify, GitHub Pages).
-
-## License
-
-This project is licensed under the MIT License.
-
----
-
-Made with ❤️ by [Anthony Akachukwu](https://github.com/AnthonyAkachukwu)
