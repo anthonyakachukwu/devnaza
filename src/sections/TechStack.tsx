@@ -114,20 +114,20 @@ function TechStack() {
     <section id="stack" className="section">
       <div className="container">
         {/* Section introduction */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <SectionLabel>Technical toolkit</SectionLabel>
+        <div className="flex flex-col">
+          <SectionLabel>Technical toolkit</SectionLabel>
+          <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row">
 
-            <h2 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-6xl">
+            <h2 className="max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-6xl">
               The technologies behind{" "}
               <span className="text-accent">what I build.</span>
             </h2>
-          </div>
 
-          <p className="max-w-sm text-sm leading-7 text-text-muted">
-            A practical toolkit for building interfaces, managing application
-            data, integrating services, and delivering web applications.
-          </p>
+            <p className="max-w-sm text-sm leading-7 text-text-muted">
+              A practical toolkit for building interfaces, managing application
+              data, integrating services, and delivering web applications.
+            </p>
+          </div>
         </div>
 
         {/* Core technologies */}
@@ -153,7 +153,7 @@ function TechStack() {
               return (
                 <div
                   key={technology.name}
-                  className="group flex min-h-[160px] flex-col items-center justify-center gap-5 rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-hover md:min-h-[190px]"
+                  className="group flex min-h-40 flex-col items-center justify-center gap-5 rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-hover md:min-h-47.5"
                 >
                   <Icon
                     size={48}
@@ -234,7 +234,7 @@ function TechStack() {
         </div>
 
         {/* Engineering strengths */}
-        <div className="mt-10 rounded-xl border border-accent/20 bg-accent/[0.04] p-6 md:p-8">
+        <div className="mt-10 rounded-xl border border-accent/20 bg-accent/4 p-6 md:p-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-xs">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">

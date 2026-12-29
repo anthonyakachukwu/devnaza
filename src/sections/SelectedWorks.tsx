@@ -6,20 +6,20 @@ function SelectedWorks() {
   return (
     <section id="work" className="section">
       <div className="container">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <SectionLabel>Selected work</SectionLabel>
-
-            <h2 className="mt-4 max-w-2xl font-display text-4xl font-semibold tracking-tight text-text md:text-5xl">
-              Projects built to solve real problems.
+        <div className="flex flex-col">
+          <SectionLabel>Selected work</SectionLabel>
+          <div className="my-8 flex flex-col justify-between gap-6 md:flex-row">
+            <h2 className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-text md:text-5xl">
+              Projects built to {" "}
+              <span className="text-accent">solve real problems.</span>
             </h2>
-          </div>
 
-          <p className="max-w-sm text-sm leading-7 text-text-muted">
-            A selection of work that reflects how I approach interfaces,
-            application architecture, and the details behind a good user
-            experience.
-          </p>
+            <p className="max-w-sm text-sm leading-7 text-text-muted">
+              A selection of work that reflects how I approach interfaces,
+              application architecture, and the details behind a good user
+              experience.
+            </p>
+          </div>
         </div>
 
         <div className="space-y-10">
@@ -30,11 +30,11 @@ function SelectedWorks() {
             >
               <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
                 <div className="project-image flex min-h-70 items-center justify-center overflow-hidden bg-bg-soft lg:min-h-115">
-                    <img
-                        src={project.image}
-                        alt={`${project.name} homepage`}
-                        className="block h-auto max-h-115 w-full object-cover"
-                    />
+                  <img
+                    src={project.image}
+                    alt={`${project.name} homepage`}
+                    className="block h-auto max-h-115 w-full object-cover"
+                  />
                 </div>
 
                 <div className="flex flex-col justify-between gap-10 p-7 md:p-10">

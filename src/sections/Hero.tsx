@@ -11,22 +11,22 @@ function Hero() {
       aria-labelledby="hero-heading"
     >
       <div className="container hero-content">
-        <div className="grid items-center gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
+            <SectionLabel>Frontend Engineer · Nigeria</SectionLabel>
+        <div className="mt-8 grid items-center gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
 
           {/* Introduction */}
           <div className="animate-fade-up">
-            <SectionLabel>Frontend Engineer · Nigeria</SectionLabel>
 
             <h1
               id="hero-heading"
-              className="mt-8 max-w-3xl"
+              className="max-w-3xl"
             >
               Building the web,
               <br />
               with <span className="text-accent">intention.</span>
             </h1>
 
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
+            <p className="max-w-xl text-lg leading-relaxed text-muted">
               I'm Anthony Akachukwu — a frontend engineer focused on
               building responsive, performant and thoughtfully crafted
               digital experiences with React, Next.js and TypeScript.
@@ -156,7 +156,7 @@ function Hero() {
           href="#work"
           className="mt-20 hidden w-fit items-center gap-3 text-xs text-muted transition-colors hover:text-accent md:flex"
         >
-          <ArrowDown size={15} />
+          <ArrowDown size={15} className="animate-bounce" />
           Scroll to explore
         </a>
       </div>
