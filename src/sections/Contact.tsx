@@ -1,0 +1,247 @@
+
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
+import {
+  ArrowUpRight,
+  Mail,
+  Send,
+} from "lucide-react";
+
+import SectionLabel from "../components/ui/SectionLabel";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+
+type FormStatus = "idle" | "sending" | "success" | "error";
+
+function Contact() {
+  const formRef = useRef<HTMLFormElement>(null);
+  const [status, setStatus] = useState<FormStatus>("idle");
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!formRef.current || status === "sending") return;
+
+    setStatus("sending");
+
+    try {
+      await emailjs.sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        },
+      );
+
+      formRef.current.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  const contactLinks = [
+    {
+      label: "Email",
+      value: "simplyanthony007@gmail.com",
+      href: "mailto:simplyanthony007@gmail.com",
+      icon: Mail,
+    },
+    {
+      label: "LinkedIn",
+      value: "Connect professionally",
+      href: "https://www.linkedin.com/in/anthony-akachukwu/",
+      icon: FaLinkedin,
+    },
+    {
+      label: "GitHub",
+      value: "Explore my projects",
+      href: "https://github.com/AnthonyAkachukwu",
+      icon: FaGithub,
+    },
+  ];
+
+  return (
+    <section id="contact" className="section">
+      <div className="container">
+        <div className="mb-12">
+          <SectionLabel>Get in touch</SectionLabel>
+
+          <h2 className="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-6xl">
+            Have something in mind?
+            <span className="block text-accent">Let's talk.</span>
+          </h2>
+
+          {/* <p className="mt-5 max-w-xl text-sm leading-7 text-text-muted">
+            Whether it's a software engineering opportunity, a project
+            collaboration, or an interesting idea, I'd be glad to hear from
+            you.
+          </p> */}
+        </div>
+
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          {/* Contact information */}
+          <div>
+            <h3 className="font-display text-xl font-semibold text-text">
+              Let's connect
+            </h3>
+
+            <p className="mt-3 max-w-sm text-sm leading-7 text-text-muted">
+              Feel free to reach out through any of these channels. I'm always
+              interested in meaningful conversations and opportunities.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3">
+              {contactLinks.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.label === "Email" ? undefined : "_blank"}
+                    rel={
+                      item.label === "Email"
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
+                    className="group flex items-center justify-between rounded-xl border border-border-soft bg-surface p-4 transition-colors duration-300 hover:border-accent/40"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                        <Icon size={19} />
+                      </div>
+
+                      <div>
+                        <p className="text-sm font-medium text-text">
+                          {item.label}
+                        </p>
+                        <p className="mt-1 text-xs text-text-muted">
+                          {item.value}
+                        </p>
+                      </div>
+                    </div>
+
+                    <ArrowUpRight
+                      size={17}
+                      className="text-text-subtle transition-colors group-hover:text-accent"
+                    />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Contact form */}
+          <div className="rounded-xl border border-border bg-surface p-6 md:p-8">
+            <h3 className="font-display text-xl font-semibold text-text">
+              Send me a message
+            </h3>
+
+            <p className="mt-2 text-sm text-text-muted">
+              Fill in the details below and I'll get back to you.
+            </p>
+
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              onChange={() => {
+                if (status !== "sending") setStatus("idle");
+              }}
+              className="mt-7 flex flex-col gap-5"
+            >
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-text">
+                    Your name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    placeholder="John Doe"
+                    autoComplete="name"
+                    required
+                    maxLength={100}
+                    className="input w-full"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-text">
+                    Email address
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    placeholder="john@example.com"
+                    autoComplete="email"
+                    required
+                    maxLength={254}
+                    className="input w-full"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="contact-subject" className="mb-2 block text-sm font-medium text-text">
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  placeholder="What would you like to discuss?"
+                  required
+                  maxLength={150}
+                  className="input w-full"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-text">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  placeholder="Write your message here..."
+                  required
+                  maxLength={5000}
+                  className="textarea w-full resize-y"
+                />
+              </div>
+
+              {status === "success" && (
+                <p role="status" className="text-sm text-accent">
+                  Your message has been sent successfully. Thanks for reaching
+                  out!
+                </p>
+              )}
+
+              {status === "error" && (
+                <p role="alert" className="text-sm text-red-400">
+                  Something went wrong while sending your message. Please try
+                  again or contact me directly by email.
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="btn btn-primary inline-flex w-full items-center justify-center gap-2 sm:w-fit disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {status === "sending" ? "Sending..." : "Send message"}
+                <Send size={16} />
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Contact;

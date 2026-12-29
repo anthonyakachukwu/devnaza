@@ -114,11 +114,11 @@ function Experience() {
               <span className="text-accent">the work.</span>
             </h2>
 
-          <p className="max-w-sm text-sm leading-7 text-text-muted">
+          {/* <p className="max-w-sm text-sm leading-7 text-text-muted">
             From building products independently to contributing within
             engineering teams, each experience continues to shape how I
             approach software development.
-          </p>
+          </p> */}
           </div>
         </div>
 

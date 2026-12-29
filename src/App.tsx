@@ -5,6 +5,7 @@ import Navbar from "./components/layout/Navbar";
 import Experience from "./sections/Experience";
 import Education from "./sections/Education";
 import TechStack from "./sections/TechStack";
+import Contact from "./sections/Contact";
 import About from "./sections/About";
 import Hero from "./sections/Hero";
 
@@ -20,6 +21,7 @@ function App() {
         <Experience />
         <Education />
         <TechStack />
+        <Contact />
       </main>
     </>
   );

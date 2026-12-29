@@ -122,11 +122,11 @@ function TechStack() {
               The technologies behind{" "}
               <span className="text-accent">what I build.</span>
             </h2>
-
+{/* 
             <p className="max-w-sm text-sm leading-7 text-text-muted">
               A practical toolkit for building interfaces, managing application
               data, integrating services, and delivering web applications.
-            </p>
+            </p> */}
           </div>
         </div>
 

@@ -14,11 +14,11 @@ function SelectedWorks() {
               <span className="text-accent">solve real problems.</span>
             </h2>
 
-            <p className="max-w-sm text-sm leading-7 text-text-muted">
+            {/* <p className="max-w-sm text-sm leading-7 text-text-muted">
               A selection of work that reflects how I approach interfaces,
               application architecture, and the details behind a good user
               experience.
-            </p>
+            </p> */}
           </div>
         </div>
 
