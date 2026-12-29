@@ -1,0 +1,101 @@
+
+import { useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "Approach", href: "#approach" },
+  { label: "Stack", href: "#stack" },
+];
+
+function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className="site-header">
+      <nav
+        className="container flex h-full items-center justify-between"
+        aria-label="Main navigation"
+      >
+        {/* Brand */}
+        <a
+          href="#home"
+          className="font-display text-2xl font-bold tracking-tight"
+          aria-label="Anthony Akachukwu - Home"
+          onClick={closeMenu}
+        >
+          anthony<span className="text-accent">.</span>
+        </a>
+
+        {/* Desktop navigation */}
+        <div className="hidden items-center gap-9 md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="nav-link"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        {/* Contact link */}
+        <a
+          href="#contact"
+          className="hidden items-center gap-2 text-sm font-semibold transition-colors hover:text-accent md:flex"
+        >
+          Let's talk
+          <ArrowUpRight size={16} />
+        </a>
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          className="flex items-center justify-center rounded-md border border-border p-2 text-foreground md:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+      </nav>
+
+      {/* Mobile navigation */}
+      {menuOpen && (
+        <div
+          id="mobile-navigation"
+          className="absolute left-0 top-full w-full border-b border-border bg-background px-6 py-6 shadow-xl md:hidden"
+        >
+          <div className="container flex flex-col gap-6">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className="nav-link text-base"
+              >
+                {link.label}
+              </a>
+            ))}
+
+            <a
+              href="#contact"
+              onClick={closeMenu}
+              className="flex items-center gap-2 border-t border-border pt-5 text-sm font-semibold text-accent"
+            >
+              Let's talk
+              <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+export default Navbar;
