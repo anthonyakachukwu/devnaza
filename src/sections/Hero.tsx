@@ -19,14 +19,14 @@ function Hero() {
 
             <h1
               id="hero-heading"
-              className="max-w-3xl"
+              className="mt-6 max-w-4xl font-display text-5xl font-semibold leading-[1.08] tracking-tight text-text sm:text-6xl lg:text-7xl"
             >
               Building the web,
               <br />
               with <span className="text-accent">intention.</span>
             </h1>
 
-            <p className="max-w-xl text-lg leading-relaxed text-muted">
+            <p className="mt-8 max-w-2xl text-base leading-8 text-text-muted md:mt-10">
               I'm Anthony Akachukwu — a frontend engineer focused on
               building responsive, performant and thoughtfully crafted
               digital experiences with React, Next.js and TypeScript.

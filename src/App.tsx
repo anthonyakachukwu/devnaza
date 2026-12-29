@@ -16,12 +16,12 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <SelectedWorks />
         <About />
+        <TechStack />
+        <SelectedWorks />
         <EngineeringApproach />
         <Experience />
         <Education />
-        <TechStack />
         <Contact />
       </main>
       <Footer />

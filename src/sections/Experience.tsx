@@ -29,28 +29,14 @@ function Experience() {
   }, [hasStarted]);
 
   const experiences = [
+
     {
       id: "phoennixai",
       role: "Intern Software Developer",
       organization: "PhoennixAI",
-      period: hasStarted
-        ? "January 2027 – Present"
-        : "Starts 4 January 2027",
+      period: hasStarted ? "January 2027 – Present" : "Starts 4 January 2027",
       status: hasStarted ? "Present" : "Incoming",
-      description:
-        "Joining the software development team to contribute to Internal Project and other company products through feature development, testing, documentation, and engineering collaboration.",
-      highlights: [
-        "Build, test, and document assigned product features, screens, and fixes.",
-        "Write unit and integration tests and maintain a passing test suite before code review.",
-        "Collaborate through GitHub pull requests, code reviews, and peer feedback.",
-        "Work with Supabase and company APIs while following RBAC and Row-Level Security conventions.",
-      ],
-      technologies: [
-        "Software Development",
-        "Supabase",
-        "GitHub",
-        "Unit & Integration Testing",
-      ],
+      description: "Joining the software development team.",
       icon: BriefcaseBusiness,
       featured: true,
     },
@@ -106,7 +92,7 @@ function Experience() {
       <div className="container">
         {/* Section introduction */}
         <div className="flex flex-col">
-            <SectionLabel>Experience & background</SectionLabel>
+          <SectionLabel>Experience & background</SectionLabel>
           <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row">
 
             <h2 className=" max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-6xl">
@@ -114,7 +100,7 @@ function Experience() {
               <span className="text-accent">the work.</span>
             </h2>
 
-          {/* <p className="max-w-sm text-sm leading-7 text-text-muted">
+            {/* <p className="max-w-sm text-sm leading-7 text-text-muted">
             From building products independently to contributing within
             engineering teams, each experience continues to shape how I
             approach software development.
@@ -138,11 +124,10 @@ function Experience() {
                   {/* Timeline marker */}
                   <div className="relative z-10 hidden md:flex md:justify-center">
                     <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-full border ${
-                        experience.featured
+                      className={`flex h-11 w-11 items-center justify-center rounded-full border ${experience.featured
                           ? "border-accent/40 bg-accent/10 text-accent"
                           : "border-border bg-surface text-text-muted"
-                      }`}
+                        }`}
                     >
                       <Icon size={19} strokeWidth={1.7} />
                     </div>
@@ -150,21 +135,19 @@ function Experience() {
 
                   {/* Experience card */}
                   <div
-                    className={`rounded-xl border p-6 transition-colors duration-300 md:p-8 ${
-                      experience.featured
+                    className={`rounded-xl border p-6 transition-colors duration-300 md:p-8 ${experience.featured
                         ? "border-accent/25 bg-surface"
                         : "border-border-soft bg-surface/70 hover:border-border"
-                    }`}
+                      }`}
                   >
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                       <div>
                         <div className="flex items-center gap-3">
                           <div
-                            className={`flex h-9 w-9 items-center justify-center rounded-lg md:hidden ${
-                              experience.featured
+                            className={`flex h-9 w-9 items-center justify-center rounded-lg md:hidden ${experience.featured
                                 ? "bg-accent/10 text-accent"
                                 : "bg-bg-soft text-text-muted"
-                            }`}
+                              }`}
                           >
                             <Icon size={18} />
                           </div>
@@ -184,11 +167,10 @@ function Experience() {
                       <div className="flex shrink-0 flex-wrap items-center gap-2">
                         {experience.status && (
                           <span
-                            className={`rounded-full px-3 py-1 text-xs font-medium ${
-                              hasStarted
+                            className={`rounded-full px-3 py-1 text-xs font-medium ${hasStarted
                                 ? "bg-accent/10 text-accent"
                                 : "border border-accent/30 bg-accent/6 text-accent"
-                            }`}
+                              }`}
                           >
                             {experience.status}
                           </span>
@@ -205,7 +187,7 @@ function Experience() {
                     </p>
 
                     <ul className="mt-5 flex flex-col gap-3">
-                      {experience.highlights.map((highlight) => (
+                      {experience.highlights && experience.highlights.map((highlight) => (
                         <li
                           key={highlight}
                           className="flex items-start gap-3 text-sm leading-6 text-text-muted"
@@ -217,7 +199,7 @@ function Experience() {
                     </ul>
 
                     <div className="mt-6 flex flex-wrap gap-2">
-                      {experience.technologies.map((technology) => (
+                      {experience.technologies && experience.technologies.map((technology) => (
                         <span key={technology} className="tag">
                           {technology}
                         </span>

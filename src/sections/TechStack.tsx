@@ -1,6 +1,5 @@
 
 import {
-  ArrowUpRight,
   Code2,
   Layers3,
   Server,
@@ -201,11 +200,6 @@ function TechStack() {
                         {category.title}
                       </h4>
                     </div>
-
-                    <ArrowUpRight
-                      size={18}
-                      className="text-text-subtle"
-                    />
                   </div>
 
                   <p className="mt-4 text-sm leading-6 text-text-muted">

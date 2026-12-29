@@ -54,7 +54,6 @@ export const skillCategories: SkillCategory[] = [
 
 export const engineeringStrengths = [
   "Responsive Design",
-  "JSON",
   "Debugging",
   "Performance Optimization",
   "UI/UX Implementation",

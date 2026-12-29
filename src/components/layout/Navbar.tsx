@@ -4,10 +4,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "About", href: "#about" },
+  { label: "Stack", href: "#stack" },
   { label: "Work", href: "#work" },
   { label: "Approach", href: "#approach" },
   { label: "Experience", href: "#experience" },
-  { label: "Stack", href: "#stack" },
+  { label: "Education", href: "#education" },
 ];
 
 function Navbar() {

@@ -33,7 +33,7 @@ function SelectedWorks() {
                   <img
                     src={project.image}
                     alt={`${project.name} homepage`}
-                    className="block h-auto max-h-115 w-full object-cover"
+                    className="block h-auto max-h-115 w-full object-fill"
                   />
                 </div>
 
