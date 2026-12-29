@@ -44,7 +44,7 @@ function EngineeringApproach() {
       <div className="container">
         <SectionLabel>How I work</SectionLabel>
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="mt-8 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
           <div>
             <h2 className="font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
               Good engineering starts with{" "}

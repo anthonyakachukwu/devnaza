@@ -2,6 +2,7 @@
 import EngineeringApproach from "./sections/EngineeringApproach";
 import SelectedWorks from "./sections/SelectedWorks";
 import Navbar from "./components/layout/Navbar";
+import TechStack from "./sections/TechStack";
 import About from "./sections/About";
 import Hero from "./sections/Hero";
 
@@ -14,6 +15,7 @@ function App() {
         <SelectedWorks />
         <About />
         <EngineeringApproach />
+        <TechStack />
       </main>
     </>
   );
