@@ -27,7 +27,7 @@ function Navbar() {
           aria-label="Anthony Akachukwu - Home"
           onClick={closeMenu}
         >
-          anthony<span className="text-accent">.</span>
+          Dev. Naza<span className="text-accent">.</span>
         </a>
 
         {/* Desktop navigation */}

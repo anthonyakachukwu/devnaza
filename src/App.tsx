@@ -1,4 +1,5 @@
 
+import EngineeringApproach from "./sections/EngineeringApproach";
 import SelectedWorks from "./sections/SelectedWorks";
 import Navbar from "./components/layout/Navbar";
 import About from "./sections/About";
@@ -12,6 +13,7 @@ function App() {
         <Hero />
         <SelectedWorks />
         <About />
+        <EngineeringApproach />
       </main>
     </>
   );
