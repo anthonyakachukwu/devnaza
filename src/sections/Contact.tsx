@@ -67,7 +67,7 @@ function Contact() {
         <div className="mb-12">
           <SectionLabel>Get in touch</SectionLabel>
 
-          <h2 className="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-6xl">
+          <h2 className="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
             Have something in mind?
             <span className="block text-accent">Let's talk.</span>
           </h2>

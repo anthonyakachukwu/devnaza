@@ -3,9 +3,9 @@ import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navLinks = [
+  { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Stack", href: "#stack" },
-  { label: "Work", href: "#work" },
   { label: "Approach", href: "#approach" },
   { label: "Experience", href: "#experience" },
   { label: "Education", href: "#education" },

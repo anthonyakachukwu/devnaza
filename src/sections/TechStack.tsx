@@ -117,11 +117,11 @@ function TechStack() {
           <SectionLabel>Technical toolkit</SectionLabel>
           <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row">
 
-            <h2 className="max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-6xl">
+            <h2 className="max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
               The technologies behind{" "}
               <span className="text-accent">what I build.</span>
             </h2>
-{/* 
+            {/* 
             <p className="max-w-sm text-sm leading-7 text-text-muted">
               A practical toolkit for building interfaces, managing application
               data, integrating services, and delivering web applications.

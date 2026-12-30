@@ -36,7 +36,9 @@ function Experience() {
       organization: "PhoennixAI",
       period: hasStarted ? "January 2027 – Present" : "Starts 4 January 2027",
       status: hasStarted ? "Present" : "Incoming",
-      description: "Joining the software development team.",
+      description: hasStarted
+        ? "Contributing to the software development team as an intern, working on assigned features and fixes, collaborating through pull requests and code reviews, and building my skills in software testing."
+        : "Joining the software development team.",
       icon: BriefcaseBusiness,
       featured: true,
     },
@@ -95,7 +97,7 @@ function Experience() {
           <SectionLabel>Experience & background</SectionLabel>
           <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row">
 
-            <h2 className=" max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-6xl">
+            <h2 className=" max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
               The journey behind{" "}
               <span className="text-accent">the work.</span>
             </h2>
@@ -125,8 +127,8 @@ function Experience() {
                   <div className="relative z-10 hidden md:flex md:justify-center">
                     <div
                       className={`flex h-11 w-11 items-center justify-center rounded-full border ${experience.featured
-                          ? "border-accent/40 bg-accent/10 text-accent"
-                          : "border-border bg-surface text-text-muted"
+                        ? "border-accent/40 bg-accent/10 text-accent"
+                        : "border-border bg-surface text-text-muted"
                         }`}
                     >
                       <Icon size={19} strokeWidth={1.7} />
@@ -136,8 +138,8 @@ function Experience() {
                   {/* Experience card */}
                   <div
                     className={`rounded-xl border p-6 transition-colors duration-300 md:p-8 ${experience.featured
-                        ? "border-accent/25 bg-surface"
-                        : "border-border-soft bg-surface/70 hover:border-border"
+                      ? "border-accent/25 bg-surface"
+                      : "border-border-soft bg-surface/70 hover:border-border"
                       }`}
                   >
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
@@ -145,8 +147,8 @@ function Experience() {
                         <div className="flex items-center gap-3">
                           <div
                             className={`flex h-9 w-9 items-center justify-center rounded-lg md:hidden ${experience.featured
-                                ? "bg-accent/10 text-accent"
-                                : "bg-bg-soft text-text-muted"
+                              ? "bg-accent/10 text-accent"
+                              : "bg-bg-soft text-text-muted"
                               }`}
                           >
                             <Icon size={18} />
@@ -168,8 +170,8 @@ function Experience() {
                         {experience.status && (
                           <span
                             className={`rounded-full px-3 py-1 text-xs font-medium ${hasStarted
-                                ? "bg-accent/10 text-accent"
-                                : "border border-accent/30 bg-accent/6 text-accent"
+                              ? "bg-accent/10 text-accent"
+                              : "border border-accent/30 bg-accent/6 text-accent"
                               }`}
                           >
                             {experience.status}

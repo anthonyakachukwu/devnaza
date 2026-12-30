@@ -5,9 +5,9 @@ import { FaGithub, FaLinkedin } from "react-icons/fa6";
 const currentYear = new Date().getFullYear();
 
 const footerLinks = [
+    { label: "Work", href: "#work" },
     { label: "About", href: "#about" },
     { label: "Stack", href: "#stack" },
-    { label: "Work", href: "#work" },
     { label: "Approach", href: "#approach" },
     { label: "Experience", href: "#experience" },
     { label: "Education", href: "#education" },
