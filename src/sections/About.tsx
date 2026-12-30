@@ -32,15 +32,11 @@ function About() {
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
             <h2 className="max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
-              I enjoy turning complex ideas into{" "}
-              <span className="text-accent">useful digital experiences.</span>
+              From electronics engineering to{" "}
+              <span className="text-accent">building for the web.</span>
             </h2>
 
             <div className="mt-8 max-w-xl space-y-5 text-sm leading-8 text-text-muted">
-              <p>
-                I'm Anthony Akachukwu, a frontend engineer focused on building
-                modern web applications with React, Next.js, and TypeScript.
-              </p>
 
               <p>
                 My background in Electronics and Computer Engineering shaped

@@ -19,7 +19,23 @@ function Contact() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!formRef.current || status === "sending") return;
+    const form = formRef.current;
+    if (!form || status === "sending") return;
+
+    // Honeypot: people never see this field, so a value means a bot.
+    if (new FormData(form).get("referral_code")) {
+      form.reset();
+      setStatus("success");
+      return;
+    }
+
+    // Trim first, so spaces alone fail the "required" check.
+    form
+      .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")
+      .forEach((field) => {
+        field.value = field.value.trim();
+      });
+    if (!form.reportValidity()) return;
 
     setStatus("sending");
 
@@ -27,13 +43,13 @@ function Contact() {
       await emailjs.sendForm(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formRef.current,
+        form,
         {
           publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
         },
       );
 
-      formRef.current.reset();
+      form.reset();
       setStatus("success");
     } catch {
       setStatus("error");
@@ -213,6 +229,15 @@ function Contact() {
                   className="textarea w-full resize-y"
                 />
               </div>
+
+              <input
+                type="text"
+                name="referral_code"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
 
               {status === "success" && (
                 <p role="status" className="text-sm text-accent">

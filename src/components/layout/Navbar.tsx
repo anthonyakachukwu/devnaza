@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -13,6 +13,20 @@ const navLinks = [
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -62,6 +76,7 @@ function Navbar() {
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
+          ref={menuButtonRef}
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
@@ -71,7 +86,7 @@ function Navbar() {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="absolute left-0 top-full w-full border-b border-border bg-background px-6 py-6 shadow-xl md:hidden"
+          className="absolute left-0 top-full max-h-[calc(100dvh-var(--header-height))] w-full overflow-y-auto border-b border-border bg-background py-6 shadow-xl md:hidden"
         >
           <div className="container flex flex-col gap-6">
             {navLinks.map((link) => (
