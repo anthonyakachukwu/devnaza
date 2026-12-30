@@ -48,12 +48,17 @@
 @theme {
   --color-background: #101113;
   --color-background-soft: #151619;
+  --color-bg-soft: #151619;
   --color-surface: #191b1f;
   --color-surface-hover: #202227;
 
   --color-foreground: #f2f0ea;
   --color-muted: #92949b;
   --color-subtle: #686b73;
+
+  --color-text: #f2f0ea;
+  --color-text-muted: #92949b;
+  --color-text-subtle: #92949b;
 
   --color-accent: #c4f36b;
   --color-accent-hover: #d2ff7a;
