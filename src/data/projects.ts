@@ -1,3 +1,5 @@
+import homepage from "../assets/images/house-of-neeya/homepage.png"
+
 export type Project = {
   id: string;
   name: string;
@@ -17,7 +19,7 @@ export const projects: Project[] = [
     category: "Full-stack e-commerce",
     description:
       "A fashion e-commerce platform built for Nigerian customers, featuring product discovery, cart and wishlist management, customer accounts, order tracking, and an admin dashboard for managing products, orders, and sales.",
-    image: "/src/assets/images/house-of-neeya/homepage.png",
+    image: homepage,
     technologies: [
       "Next.js",
       "React",
