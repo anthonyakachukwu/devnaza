@@ -6,11 +6,11 @@ const currentYear = new Date().getFullYear();
 
 const footerLinks = [
     { label: "About", href: "#about" },
+    { label: "Stack", href: "#stack" },
     { label: "Work", href: "#work" },
     { label: "Approach", href: "#approach" },
     { label: "Experience", href: "#experience" },
     { label: "Education", href: "#education" },
-    { label: "Stack", href: "#stack" },
     { label: "Contact", href: "#contact" },
 ];
 
