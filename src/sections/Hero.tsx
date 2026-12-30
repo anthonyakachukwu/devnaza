@@ -134,7 +134,7 @@ function Hero() {
                 </p>
 
                 <div className="mt-8 flex items-center gap-3 rounded-md border border-border-soft bg-background-soft p-4">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+                  <span className="aspect-square h-2 w-2 animate-pulse rounded-full bg-accent" />
 
                   <span className="text-xs text-muted">
                     Open to meaningful engineering opportunities
