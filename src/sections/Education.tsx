@@ -1,22 +1,73 @@
-
+import { m, useReducedMotion, type Variants } from "framer-motion";
 import { GraduationCap, CalendarDays, Award } from "lucide-react";
 
 import SectionLabel from "../components/ui/SectionLabel";
 
+const contentVariants: Variants = {
+    hidden: {
+        opacity: 0,
+        y: 20,
+    },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.6,
+            ease: "easeOut",
+        },
+    },
+};
+
+const cardVariants: Variants = {
+    hidden: {
+        opacity: 0,
+        y: 28,
+    },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.7,
+            delay: 0.15,
+            ease: "easeOut",
+        },
+    },
+};
+
 function Education() {
+    const shouldReduceMotion = useReducedMotion();
+
     return (
         <section id="education" className="section">
             <div className="container">
-                <SectionLabel>Academic background</SectionLabel>
+                <m.div
+                    variants={shouldReduceMotion ? undefined : contentVariants}
+                    initial={shouldReduceMotion ? false : "hidden"}
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.5 }}
+                >
+                    <SectionLabel>Academic background</SectionLabel>
+                </m.div>
                 <div className="mt-8 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-                    <div>
-                        <h2 className="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
+                    <m.div>
+                        <m.h2
+                            variants={shouldReduceMotion ? undefined : contentVariants}
+                            initial={shouldReduceMotion ? false : "hidden"}
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.3 }}
+                            className="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
                             A foundation in{" "}
                             <span className="text-accent">engineering.</span>
-                        </h2>
-                    </div>
+                        </m.h2>
+                    </m.div>
 
-                    <article className="rounded-xl border border-border bg-surface p-6 md:p-8">
+                    <m.article
+                        variants={shouldReduceMotion ? undefined : cardVariants}
+                        initial={shouldReduceMotion ? false : "hidden"}
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="rounded-xl border border-border bg-surface p-6 md:p-8"
+                    >
                         <div className="flex items-start justify-between gap-4">
                             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
                                 <GraduationCap size={24} strokeWidth={1.6} />
@@ -69,7 +120,7 @@ function Education() {
                                 </p>
                             </div>
                         </div>
-                    </article>
+                    </m.article>
                 </div>
             </div>
         </section>
