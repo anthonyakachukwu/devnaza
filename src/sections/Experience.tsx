@@ -1,4 +1,4 @@
-
+import { m, useReducedMotion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
   BriefcaseBusiness,
@@ -8,9 +8,49 @@ import {
 import SectionLabel from "../components/ui/SectionLabel";
 import { FaChalkboardTeacher } from "react-icons/fa";
 
+const introductionVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+
+const timelineVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.18,
+    },
+  },
+};
+
+const experienceVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+
 const PHOENNIX_START_DATE = new Date("2027-01-04T00:00:00+01:00");
 
 function Experience() {
+  const shouldReduceMotion = useReducedMotion();
   const [hasStarted, setHasStarted] = useState(
     () => Date.now() >= PHOENNIX_START_DATE.getTime(),
   );
@@ -93,8 +133,21 @@ function Experience() {
     <section id="experience" className="section">
       <div className="container">
         {/* Section introduction */}
-        <div className="flex flex-col">
-          <SectionLabel>Experience & background</SectionLabel>
+        <m.div
+          variants={shouldReduceMotion ? undefined : introductionVariants}
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="flex flex-col"
+        >
+          <m.div
+            variants={shouldReduceMotion ? undefined : introductionVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.5 }}
+          >
+            <SectionLabel>Experience & background</SectionLabel>
+          </m.div>
           <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row">
 
             <h2 className=" max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
@@ -108,19 +161,26 @@ function Experience() {
             approach software development.
           </p> */}
           </div>
-        </div>
+        </m.div>
 
         {/* Experience timeline */}
         <div className="relative mt-14">
           <div className="absolute bottom-8 left-8 top-8 hidden w-px bg-border md:block" />
 
-          <div className="flex flex-col gap-6">
+          <m.div
+            variants={shouldReduceMotion ? undefined : timelineVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            className="flex flex-col gap-6"
+          >
             {experiences.map((experience) => {
               const Icon = experience.icon;
 
               return (
-                <article
+                <m.article
                   key={experience.id}
+                  variants={shouldReduceMotion ? undefined : experienceVariants}
                   className="relative grid gap-5 md:grid-cols-[64px_1fr]"
                 >
                   {/* Timeline marker */}
@@ -208,10 +268,10 @@ function Experience() {
                       ))}
                     </div>
                   </div>
-                </article>
+                </m.article>
               );
             })}
-          </div>
+          </m.div>
         </div>
       </div>
     </section>
