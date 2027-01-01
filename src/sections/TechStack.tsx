@@ -1,4 +1,4 @@
-
+import { m, useReducedMotion, type Variants } from "framer-motion";
 import {
   Code2,
   Layers3,
@@ -46,6 +46,45 @@ import {
 import { TbApi } from "react-icons/tb";
 import { VscVscode } from "react-icons/vsc";
 import { GiBearFace } from "react-icons/gi";
+
+const fadeUpVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+
+const staggerContainerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const cardVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      ease: "easeOut",
+    },
+  },
+};
 
 const coreTechnologies = [
   {
@@ -109,23 +148,33 @@ const technologyIcons: Record<string, IconType> = {
 const categoryIcons = [Layers3, Server, Workflow, Cloud];
 
 function TechStack() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="stack" className="section">
       <div className="container">
         {/* Section introduction */}
         <div className="flex flex-col">
-          <SectionLabel>Technical toolkit</SectionLabel>
+          <m.div
+            variants={fadeUpVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.5 }}
+          >
+            <SectionLabel>Technical toolkit</SectionLabel>
+          </m.div>
           <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row">
 
-            <h2 className="max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
+            <m.h2
+              variants={fadeUpVariants}
+              initial={shouldReduceMotion ? false : "hidden"}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.5 }}
+              className="max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl"
+            >
               The technologies behind{" "}
               <span className="text-accent">what I build.</span>
-            </h2>
-            {/* 
-            <p className="max-w-sm text-sm leading-7 text-text-muted">
-              A practical toolkit for building interfaces, managing application
-              data, integrating services, and delivering web applications.
-            </p> */}
+            </m.h2>
           </div>
         </div>
 
@@ -145,7 +194,13 @@ function TechStack() {
             <Code2 size={22} className="text-text-subtle" />
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <m.div
+            variants={staggerContainerVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+          >
             {coreTechnologies.map((technology) => {
               const Icon = technology.icon;
 
@@ -166,12 +221,18 @@ function TechStack() {
                 </div>
               );
             })}
-          </div>
+          </m.div>
         </div>
 
         {/* Supporting technologies */}
         <div className="mt-16">
-          <div className="mb-7">
+          <m.div
+            variants={fadeUpVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.5 }}
+            className="mb-7"
+          >
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-text-subtle">
               Supporting toolkit
             </p>
@@ -179,15 +240,22 @@ function TechStack() {
             <h3 className="mt-3 font-display text-2xl font-semibold text-text md:text-3xl">
               Beyond the interface.
             </h3>
-          </div>
+          </m.div>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <m.div
+            variants={staggerContainerVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid gap-4 md:grid-cols-2"
+          >
             {skillCategories.map((category, index) => {
               const Icon = categoryIcons[index];
 
               return (
-                <article
+                <m.article
                   key={category.title}
+                  variants={cardVariants}
                   className="rounded-xl border border-border-soft bg-surface p-6 transition-colors duration-300 hover:border-border md:p-7"
                 >
                   <div className="flex items-center justify-between">
@@ -221,14 +289,20 @@ function TechStack() {
                       );
                     })}
                   </div>
-                </article>
+                </m.article>
               );
             })}
-          </div>
+          </m.div>
         </div>
 
         {/* Engineering strengths */}
-        <div className="mt-10 rounded-xl border border-accent/20 bg-accent/4 p-6 md:p-8">
+        <m.div
+          variants={fadeUpVariants}
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="mt-10 rounded-xl border border-accent/20 bg-accent/4 p-6 md:p-8"
+        >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-xs">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
@@ -251,7 +325,7 @@ function TechStack() {
               ))}
             </div>
           </div>
-        </div>
+        </m.div>
       </div>
     </section>
   );
