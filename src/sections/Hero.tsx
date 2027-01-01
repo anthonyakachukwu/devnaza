@@ -39,7 +39,11 @@ function Hero() {
       aria-labelledby="hero-heading"
     >
       <div className="container hero-content">
-        <m.div variants={itemVariants}>
+        <m.div
+          variants={shouldReduceMotion ? undefined : itemVariants}
+          initial={shouldReduceMotion ? false : "hidden"}
+          animate="visible"
+        >
           <SectionLabel>Frontend Engineer · Nigeria</SectionLabel>
         </m.div>
         <div className="mt-8 grid items-center gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
@@ -61,17 +65,23 @@ function Hero() {
               with <span className="text-accent">intention.</span>
             </m.h1>
 
-            <p className="mt-8 max-w-2xl text-base leading-8 text-text-muted md:mt-10">
+            <m.p
+              variants={itemVariants}
+              className="mt-8 max-w-2xl text-base leading-8 text-text-muted md:mt-10"
+            >
               I'm Anthony Akachukwu — a frontend engineer focused on
               building responsive, performant and thoughtfully crafted
               digital experiences with React, Next.js and TypeScript.
-            </p>
+            </m.p>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+            <m.p
+              variants={itemVariants}
+              className="mt-4 max-w-xl text-base leading-relaxed text-muted"
+            >
               I enjoy turning complex requirements into clear user
               experiences, maintainable components and reliable
               digital products.
-            </p>
+            </m.p>
 
             {/* Calls to action */}
             <m.div
@@ -183,7 +193,10 @@ function Hero() {
                 </p>
 
                 <div className="mt-8 flex items-center gap-3 rounded-md border border-border-soft bg-background-soft p-4">
-                  <span className="aspect-square h-2 w-2 animate-pulse rounded-full bg-accent" />
+                  <span
+                    className={`aspect-square h-2 w-2 rounded-full bg-accent ${shouldReduceMotion ? "" : "animate-pulse"
+                      }`}
+                  />
 
                   <span className="text-xs text-muted">
                     Open to meaningful engineering opportunities
@@ -211,7 +224,10 @@ function Hero() {
           }}
           className="mt-20 hidden w-fit items-center gap-3 text-xs text-muted transition-colors hover:text-accent md:flex"
         >
-          <ArrowDown size={15} className="animate-bounce" />
+          <ArrowDown
+            size={15}
+            className={shouldReduceMotion ? "" : "animate-bounce"}
+          />
           Scroll to explore
         </m.a>
       </div>

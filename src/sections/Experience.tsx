@@ -140,26 +140,13 @@ function Experience() {
           viewport={{ once: true, amount: 0.2 }}
           className="flex flex-col"
         >
-          <m.div
-            variants={shouldReduceMotion ? undefined : introductionVariants}
-            initial={shouldReduceMotion ? false : "hidden"}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-          >
-            <SectionLabel>Experience & background</SectionLabel>
-          </m.div>
+          <SectionLabel>Experience & background</SectionLabel>
           <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row">
 
             <h2 className=" max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
               The journey behind{" "}
               <span className="text-accent">the work.</span>
             </h2>
-
-            {/* <p className="max-w-sm text-sm leading-7 text-text-muted">
-            From building products independently to contributing within
-            engineering teams, each experience continues to shape how I
-            approach software development.
-          </p> */}
           </div>
         </m.div>
 
@@ -249,23 +236,31 @@ function Experience() {
                     </p>
 
                     <ul className="mt-5 flex flex-col gap-3">
-                      {experience.highlights && experience.highlights.map((highlight) => (
-                        <li
-                          key={highlight}
-                          className="flex items-start gap-3 text-sm leading-6 text-text-muted"
-                        >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70" />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
+                      {experience.highlights && (
+                        <ul className="mt-5 flex flex-col gap-3">
+                          {experience.highlights.map((highlight) => (
+                            <li
+                              key={highlight}
+                              className="flex items-start gap-3 text-sm leading-6 text-text-muted"
+                            >
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70" />
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </ul>
 
                     <div className="mt-6 flex flex-wrap gap-2">
-                      {experience.technologies && experience.technologies.map((technology) => (
-                        <span key={technology} className="tag">
-                          {technology}
-                        </span>
-                      ))}
+                      {experience.technologies && (
+                        <div className="mt-6 flex flex-wrap gap-2">
+                          {experience.technologies.map((technology) => (
+                            <span key={technology} className="tag">
+                              {technology}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </m.article>

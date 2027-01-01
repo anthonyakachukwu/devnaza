@@ -49,16 +49,16 @@ function Education() {
                     <SectionLabel>Academic background</SectionLabel>
                 </m.div>
                 <div className="mt-8 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-                    <m.div>
-                        <m.h2
-                            variants={shouldReduceMotion ? undefined : contentVariants}
-                            initial={shouldReduceMotion ? false : "hidden"}
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.3 }}
-                            className="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
+                    <m.div
+                        variants={shouldReduceMotion ? undefined : contentVariants}
+                        initial={shouldReduceMotion ? false : "hidden"}
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.3 }}
+                    >
+                        <h2 className="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
                             A foundation in{" "}
                             <span className="text-accent">engineering.</span>
-                        </m.h2>
+                        </h2>
                     </m.div>
 
                     <m.article

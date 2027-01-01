@@ -156,7 +156,7 @@ function TechStack() {
         {/* Section introduction */}
         <div className="flex flex-col">
           <m.div
-            variants={fadeUpVariants}
+            variants={shouldReduceMotion ? undefined : fadeUpVariants}
             initial={shouldReduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.5 }}
@@ -166,7 +166,7 @@ function TechStack() {
           <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row">
 
             <m.h2
-              variants={fadeUpVariants}
+              variants={shouldReduceMotion ? undefined : fadeUpVariants}
               initial={shouldReduceMotion ? false : "hidden"}
               whileInView="visible"
               viewport={{ once: true, amount: 0.5 }}
@@ -195,7 +195,9 @@ function TechStack() {
           </div>
 
           <m.div
-            variants={staggerContainerVariants}
+            variants={
+              shouldReduceMotion ? undefined : staggerContainerVariants
+            }
             initial={shouldReduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
@@ -205,8 +207,9 @@ function TechStack() {
               const Icon = technology.icon;
 
               return (
-                <div
+                <m.div
                   key={technology.name}
+                  variants={shouldReduceMotion ? undefined : cardVariants}
                   className="group flex min-h-40 flex-col items-center justify-center gap-5 rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-hover md:min-h-47.5"
                 >
                   <Icon
@@ -218,7 +221,7 @@ function TechStack() {
                   <h3 className="text-center font-display text-lg font-semibold text-text transition-colors group-hover:text-accent">
                     {technology.name}
                   </h3>
-                </div>
+                </m.div>
               );
             })}
           </m.div>

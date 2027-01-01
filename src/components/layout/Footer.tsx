@@ -70,7 +70,9 @@ function Footer() {
             <div className="container">
                 {/* Main footer content */}
                 <m.div
-                    variants={footerContainerVariants}
+                    variants={
+                        shouldReduceMotion ? undefined : footerContainerVariants
+                    }
                     initial={shouldReduceMotion ? false : "hidden"}
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.15 }}
@@ -78,7 +80,7 @@ function Footer() {
                 >
                     {/* Brand and closing message */}
 
-                    <m.div variants={footerItemVariants} className="max-w-md">
+                    <m.div variants={shouldReduceMotion ? undefined : footerItemVariants} className="max-w-md">
                         {/* Brand */}
                         <a
                             href="#home"
@@ -176,7 +178,7 @@ function Footer() {
 
                 {/* Footer bottom */}
                 <m.div
-                    variants={footerItemVariants}
+                    variants={shouldReduceMotion ? undefined : footerItemVariants}
                     initial={shouldReduceMotion ? false : "hidden"}
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.8 }}

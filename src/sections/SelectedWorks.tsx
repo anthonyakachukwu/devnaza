@@ -40,7 +40,7 @@ function SelectedWorks() {
     <section id="work" className="section">
       <div className="container">
         <m.div
-          variants={sectionVariants}
+          variants={shouldReduceMotion ? undefined : sectionVariants}
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
@@ -59,20 +59,24 @@ function SelectedWorks() {
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          variants={{
-            hidden: {},
-            visible: {
-              transition: {
-                staggerChildren: shouldReduceMotion ? 0 : 0.15,
-              },
-            },
-          }}
+          variants={
+            shouldReduceMotion
+              ? undefined
+              : {
+                hidden: {},
+                visible: {
+                  transition: {
+                    staggerChildren: 0.15,
+                  },
+                },
+              }
+          }
           className="space-y-10"
         >
           {projects.map((project) => (
             <m.article
               key={project.id}
-              variants={cardVariants}
+              variants={shouldReduceMotion ? undefined : cardVariants}
               className="project-card overflow-hidden rounded-2xl border border-border-soft bg-surface"
             >
               <div className="grid lg:grid-cols-[1.2fr_0.8fr]">

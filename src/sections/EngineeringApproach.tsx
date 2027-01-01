@@ -94,22 +94,22 @@ function EngineeringApproach() {
 
         <div className="mt-8 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <m.div
-            variants={shouldReduceMotion ? undefined : listVariants}
+            variants={shouldReduceMotion ? undefined : contentVariants}
             initial={shouldReduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            <m.h2 variants={shouldReduceMotion ? undefined : contentVariants} className="font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
+            <m.h2 className="font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
               Good engineering starts with{" "}
               <span className="text-accent">good decisions.</span>
             </m.h2>
 
-            <p className="mt-6 max-w-md text-sm leading-8 text-text-muted">
+            <m.p className="mt-6 max-w-md text-sm leading-8 text-text-muted">
               Building software is more than making features work. It's about
               understanding the problem, choosing sensible solutions, and
               creating a foundation that can evolve without becoming difficult
               to maintain.
-            </p>
+            </m.p>
           </m.div>
 
           <m.div

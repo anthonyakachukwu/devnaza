@@ -159,7 +159,7 @@ function Contact() {
       <div className="container">
         <m.div
           className="mb-12"
-          variants={fadeUpVariants}
+          variants={shouldReduceMotion ? undefined : fadeUpVariants}
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.4 }}
@@ -181,7 +181,7 @@ function Contact() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           {/* Contact information */}
           <m.div
-            variants={slideLeftVariants}
+            variants={shouldReduceMotion ? undefined : slideLeftVariants}
             initial={shouldReduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
@@ -196,7 +196,7 @@ function Contact() {
             </p>
 
             <m.div
-              variants={staggerContainerVariants}
+              variants={shouldReduceMotion ? undefined : staggerContainerVariants}
               initial={shouldReduceMotion ? false : "hidden"}
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
@@ -208,7 +208,7 @@ function Contact() {
                 return (
                   <m.a
                     key={item.label}
-                    variants={linkVariants}
+                    variants={shouldReduceMotion ? undefined : linkVariants}
                     href={item.href}
                     target={item.label === "Email" ? undefined : "_blank"}
                     rel={
@@ -245,7 +245,7 @@ function Contact() {
 
           {/* Contact form */}
           <m.div
-            variants={slideRightVariants}
+            variants={shouldReduceMotion ? undefined : slideRightVariants}
             initial={shouldReduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
