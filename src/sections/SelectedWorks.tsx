@@ -1,31 +1,78 @@
+import { m, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { projects } from "../data/projects";
 import SectionLabel from "../components/ui/SectionLabel";
 
+const sectionVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+
+const cardVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: "easeOut",
+    },
+  },
+};
+
 function SelectedWorks() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="work" className="section">
       <div className="container">
-        <div className="flex flex-col">
+        <m.div
+          variants={sectionVariants}
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="flex flex-col"
+        >
           <SectionLabel>Selected work</SectionLabel>
           <div className="my-8 flex flex-col justify-between gap-6 md:flex-row">
             <h2 className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-text md:text-5xl">
               Projects built to {" "}
               <span className="text-accent">solve real problems.</span>
             </h2>
-
-            {/* <p className="max-w-sm text-sm leading-7 text-text-muted">
-              A selection of work that reflects how I approach interfaces,
-              application architecture, and the details behind a good user
-              experience.
-            </p> */}
           </div>
-        </div>
+        </m.div>
 
-        <div className="space-y-10">
+        <m.div
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={{
+            hidden: {},
+            visible: {
+              transition: {
+                staggerChildren: shouldReduceMotion ? 0 : 0.15,
+              },
+            },
+          }}
+          className="space-y-10"
+        >
           {projects.map((project) => (
-            <article
+            <m.article
               key={project.id}
+              variants={cardVariants}
               className="project-card overflow-hidden rounded-2xl border border-border-soft bg-surface"
             >
               <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
@@ -95,9 +142,9 @@ function SelectedWorks() {
                   </div>
                 </div>
               </div>
-            </article>
+            </m.article>
           ))}
-        </div>
+        </m.div>
       </div>
     </section>
   );
