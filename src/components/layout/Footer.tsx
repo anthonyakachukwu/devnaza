@@ -1,7 +1,31 @@
-
+import { m, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SiDevdotto } from "react-icons/si";
+
+const footerContainerVariants: Variants = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.15,
+        },
+    },
+};
+
+const footerItemVariants: Variants = {
+    hidden: {
+        opacity: 0,
+        y: 18,
+    },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.6,
+            ease: "easeOut",
+        },
+    },
+};
 
 const currentYear = new Date().getFullYear();
 
@@ -39,14 +63,22 @@ const socialLinks = [
 ];
 
 function Footer() {
+    const shouldReduceMotion = useReducedMotion();
+
     return (
         <footer className="border-t border-border-soft bg-bg-soft">
             <div className="container">
                 {/* Main footer content */}
-                <div className="grid gap-12 py-14 md:grid-cols-[1.3fr_0.7fr] md:py-20">
+                <m.div
+                    variants={footerContainerVariants}
+                    initial={shouldReduceMotion ? false : "hidden"}
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.15 }}
+                    className="grid gap-12 py-14 md:grid-cols-[1.3fr_0.7fr] md:py-20"
+                >
                     {/* Brand and closing message */}
 
-                    <div className="max-w-md">
+                    <m.div variants={footerItemVariants} className="max-w-md">
                         {/* Brand */}
                         <a
                             href="#home"
@@ -83,11 +115,14 @@ function Footer() {
                             Let's connect
                             <ArrowUpRight size={16} />
                         </a>
-                    </div>
+                    </m.div>
 
 
                     {/* Navigation and social links */}
-                    <div className="grid grid-cols-2 gap-8">
+                    <m.div
+                        variants={footerItemVariants}
+                        className="grid grid-cols-2 gap-8"
+                    >
                         <div>
                             <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-text-subtle">
                                 Explore
@@ -136,11 +171,17 @@ function Footer() {
                                 })}
                             </ul>
                         </div>
-                    </div>
-                </div>
+                    </m.div>
+                </m.div>
 
                 {/* Footer bottom */}
-                <div className="flex flex-col gap-4 border-t border-border-soft py-6 sm:flex-row sm:items-center sm:justify-between">
+                <m.div
+    variants={footerItemVariants}
+    initial={shouldReduceMotion ? false : "hidden"}
+    whileInView="visible"
+    viewport={{ once: true, amount: 0.8 }}
+    className="flex flex-col gap-4 border-t border-border-soft py-6 sm:flex-row sm:items-center sm:justify-between"
+>
                     <p className="text-xs text-text-subtle">
                         © {currentYear} Anthony Akachukwu. All rights reserved.
                     </p>
@@ -152,7 +193,7 @@ function Footer() {
                         Back to top
                         <ArrowUp size={14} />
                     </a>
-                </div>
+                </m.div>
             </div>
         </footer>
     );

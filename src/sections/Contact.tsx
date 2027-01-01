@@ -158,12 +158,12 @@ function Contact() {
     <section id="contact" className="section">
       <div className="container">
         <m.div
-  className="mb-12"
-  variants={fadeUpVariants}
-  initial={shouldReduceMotion ? false : "hidden"}
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.4 }}
->
+          className="mb-12"
+          variants={fadeUpVariants}
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.4 }}
+        >
           <SectionLabel>Get in touch</SectionLabel>
 
           <h2 className="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
@@ -181,11 +181,11 @@ function Contact() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           {/* Contact information */}
           <m.div
-  variants={slideLeftVariants}
-  initial={shouldReduceMotion ? false : "hidden"}
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.2 }}
->
+            variants={slideLeftVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
             <h3 className="font-display text-xl font-semibold text-text">
               Let's connect
             </h3>
@@ -196,19 +196,19 @@ function Contact() {
             </p>
 
             <m.div
-  variants={staggerContainerVariants}
-  initial={shouldReduceMotion ? false : "hidden"}
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.2 }}
-  className="mt-8 flex flex-col gap-3"
->
+              variants={staggerContainerVariants}
+              initial={shouldReduceMotion ? false : "hidden"}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="mt-8 flex flex-col gap-3"
+            >
               {contactLinks.map((item) => {
                 const Icon = item.icon;
 
                 return (
                   <m.a
                     key={item.label}
-  variants={linkVariants}
+                    variants={linkVariants}
                     href={item.href}
                     target={item.label === "Email" ? undefined : "_blank"}
                     rel={
@@ -245,12 +245,12 @@ function Contact() {
 
           {/* Contact form */}
           <m.div
-  variants={slideRightVariants}
-  initial={shouldReduceMotion ? false : "hidden"}
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.15 }}
-  className="rounded-xl border border-border bg-surface p-6 md:p-8"
->
+            variants={slideRightVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="rounded-xl border border-border bg-surface p-6 md:p-8"
+          >
             <h3 className="font-display text-xl font-semibold text-text">
               Send me a message
             </h3>
