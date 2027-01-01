@@ -2,8 +2,36 @@
 import { ArrowDown, ArrowUpRight, Code2 } from "lucide-react";
 import Button from "../components/ui/Button";
 import SectionLabel from "../components/ui/SectionLabel";
+import { m, useReducedMotion, type Variants } from "framer-motion";
+
+const containerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 18,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      ease: "easeOut",
+    },
+  },
+};
 
 function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="home"
@@ -11,20 +39,27 @@ function Hero() {
       aria-labelledby="hero-heading"
     >
       <div className="container hero-content">
-            <SectionLabel>Frontend Engineer · Nigeria</SectionLabel>
+        <m.div variants={itemVariants}>
+          <SectionLabel>Frontend Engineer · Nigeria</SectionLabel>
+        </m.div>
         <div className="mt-8 grid items-center gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
 
           {/* Introduction */}
-          <div className="animate-fade-up">
+          <m.div
+            variants={containerVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+          >
 
-            <h1
+            <m.h1
+              variants={itemVariants}
               id="hero-heading"
               className="mt-6 max-w-4xl font-display text-5xl font-semibold leading-[1.08] tracking-tight text-text sm:text-6xl lg:text-7xl"
             >
               Building the web,
               <br />
               with <span className="text-accent">intention.</span>
-            </h1>
+            </m.h1>
 
             <p className="mt-8 max-w-2xl text-base leading-8 text-text-muted md:mt-10">
               I'm Anthony Akachukwu — a frontend engineer focused on
@@ -39,7 +74,10 @@ function Hero() {
             </p>
 
             {/* Calls to action */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <m.div
+              variants={itemVariants}
+              className="mt-10 flex flex-wrap items-center gap-4"
+            >
               <Button href="#work">
                 Explore my work
                 <ArrowUpRight size={17} />
@@ -48,10 +86,13 @@ function Hero() {
               <Button href="#contact" variant="outline">
                 Get in touch
               </Button>
-            </div>
+            </m.div>
 
             {/* Current focus */}
-            <div className="mt-14 border-t border-border-soft pt-6">
+            <m.div
+              variants={itemVariants}
+              className="mt-14 border-t border-border-soft pt-6"
+            >
               <p className="font-mono text-xs uppercase tracking-wider text-subtle">
                 Current focus
               </p>
@@ -62,11 +103,19 @@ function Hero() {
                 <span>TypeScript</span>
                 <span>Full-stack development</span>
               </div>
-            </div>
-          </div>
+            </m.div>
+          </m.div>
 
           {/* Identity terminal */}
-          <div className="animate-fade-in">
+          <m.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.7,
+              delay: shouldReduceMotion ? 0 : 0.45,
+              ease: "easeOut",
+            }}
+          >
             <div className="terminal">
               {/* Terminal header */}
               <div className="terminal-header">
@@ -148,19 +197,25 @@ function Hero() {
               <span>Building with purpose</span>
               <span>01 / 08</span>
             </div>
-          </div>
+          </m.div>
         </div>
 
         {/* Scroll indicator */}
-        <a
+        <m.a
           href="#work"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.5,
+            delay: shouldReduceMotion ? 0 : 0.9,
+          }}
           className="mt-20 hidden w-fit items-center gap-3 text-xs text-muted transition-colors hover:text-accent md:flex"
         >
           <ArrowDown size={15} className="animate-bounce" />
           Scroll to explore
-        </a>
+        </m.a>
       </div>
-    </section>
+    </section >
   );
 }
 
