@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { AnimatePresence, m } from "framer-motion";
 
 const navLinks = [
   { label: "Work", href: "#work" },
@@ -39,11 +40,19 @@ function Navbar() {
         {/* Brand */}
         <a
           href="#home"
-          className="font-display text-2xl font-bold tracking-tight"
-          aria-label="Anthony Akachukwu - Home"
-          onClick={closeMenu}
+          className="flex shrink-0 items-center gap-2.5"
+          aria-label="Dev. Naza. - Home"
         >
-          Dev. Naza<span className="text-accent">.</span>
+          <img
+            src="/logo-mark.svg"
+            alt=""
+            aria-hidden="true"
+            className="h-9 w-9 object-contain"
+          />
+
+          <span className="font-display text-xl font-bold tracking-tight text-text">
+            Dev. Naza.
+          </span>
         </a>
 
         {/* Desktop navigation */}
@@ -83,34 +92,40 @@ function Navbar() {
       </nav>
 
       {/* Mobile navigation */}
-      {menuOpen && (
-        <div
-          id="mobile-navigation"
-          className="absolute left-0 top-full max-h-[calc(100dvh-var(--header-height))] w-full overflow-y-auto border-b border-border bg-background py-6 shadow-xl md:hidden"
-        >
-          <div className="container flex flex-col gap-6">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                className="nav-link text-base"
-              >
-                {link.label}
-              </a>
-            ))}
+      <AnimatePresence>
+        {menuOpen && (
+          <m.div
+            id="mobile-navigation"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="absolute left-0 top-full max-h-[calc(100dvh-var(--header-height))] w-full overflow-y-auto border-b border-border bg-background py-6 shadow-xl md:hidden"
+          >
+            <div className="container flex flex-col gap-6">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="nav-link text-base"
+                >
+                  {link.label}
+                </a>
+              ))}
 
-            <a
-              href="#contact"
-              onClick={closeMenu}
-              className="flex items-center gap-2 border-t border-border pt-5 text-sm font-semibold text-accent"
-            >
-              Let's talk
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </div>
-      )}
+              <a
+                href="#contact"
+                onClick={closeMenu}
+                className="flex items-center gap-2 border-t border-border pt-5 text-sm font-semibold text-accent"
+              >
+                Let's talk
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </m.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

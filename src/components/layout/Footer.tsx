@@ -44,9 +44,15 @@ function Footer() {
                         {/* Brand */}
                         <a
                             href="#home"
-                            className="inline-flex font-display text-2xl font-bold tracking-tight text-text"
+                            aria-label="Dev. Naza. - Back to home"
+                            className="inline-flex items-center"
                         >
-                            Dev. Naza<span className="text-accent">.</span>
+                            <img
+                                src="/logo.svg"
+                                alt=""
+                                aria-hidden="true"
+                                className="w-48 max-w-full object-contain"
+                            />
                         </a>
 
                         {/* Main message */}
