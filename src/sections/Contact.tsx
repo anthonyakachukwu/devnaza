@@ -1,4 +1,4 @@
-
+import { m, useReducedMotion, type Variants } from "framer-motion";
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import {
@@ -11,9 +11,79 @@ import SectionLabel from "../components/ui/SectionLabel";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SiDevdotto } from "react-icons/si";
 
+const fadeUpVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+
+const slideLeftVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    x: -24,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.65,
+      ease: "easeOut",
+    },
+  },
+};
+
+const slideRightVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    x: 24,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.65,
+      ease: "easeOut",
+    },
+  },
+};
+
+const staggerContainerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const linkVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 12,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      ease: "easeOut",
+    },
+  },
+};
+
 type FormStatus = "idle" | "sending" | "success" | "error";
 
 function Contact() {
+  const shouldReduceMotion = useReducedMotion();
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<FormStatus>("idle");
 
@@ -87,7 +157,13 @@ function Contact() {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <div className="mb-12">
+        <m.div
+  className="mb-12"
+  variants={fadeUpVariants}
+  initial={shouldReduceMotion ? false : "hidden"}
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.4 }}
+>
           <SectionLabel>Get in touch</SectionLabel>
 
           <h2 className="mt-5 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
@@ -100,11 +176,16 @@ function Contact() {
             collaboration, or an interesting idea, I'd be glad to hear from
             you.
           </p> */}
-        </div>
+        </m.div>
 
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           {/* Contact information */}
-          <div>
+          <m.div
+  variants={slideLeftVariants}
+  initial={shouldReduceMotion ? false : "hidden"}
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.2 }}
+>
             <h3 className="font-display text-xl font-semibold text-text">
               Let's connect
             </h3>
@@ -114,13 +195,20 @@ function Contact() {
               interested in meaningful conversations and opportunities.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3">
+            <m.div
+  variants={staggerContainerVariants}
+  initial={shouldReduceMotion ? false : "hidden"}
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.2 }}
+  className="mt-8 flex flex-col gap-3"
+>
               {contactLinks.map((item) => {
                 const Icon = item.icon;
 
                 return (
-                  <a
+                  <m.a
                     key={item.label}
+  variants={linkVariants}
                     href={item.href}
                     target={item.label === "Email" ? undefined : "_blank"}
                     rel={
@@ -149,14 +237,20 @@ function Contact() {
                       size={17}
                       className="text-text-subtle transition-colors group-hover:text-accent"
                     />
-                  </a>
+                  </m.a>
                 );
               })}
-            </div>
-          </div>
+            </m.div>
+          </m.div>
 
           {/* Contact form */}
-          <div className="rounded-xl border border-border bg-surface p-6 md:p-8">
+          <m.div
+  variants={slideRightVariants}
+  initial={shouldReduceMotion ? false : "hidden"}
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.15 }}
+  className="rounded-xl border border-border bg-surface p-6 md:p-8"
+>
             <h3 className="font-display text-xl font-semibold text-text">
               Send me a message
             </h3>
@@ -269,7 +363,7 @@ function Contact() {
                 <Send size={16} />
               </button>
             </form>
-          </div>
+          </m.div>
         </div>
       </div>
     </section>
