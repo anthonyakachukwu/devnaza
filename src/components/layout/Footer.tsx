@@ -176,12 +176,12 @@ function Footer() {
 
                 {/* Footer bottom */}
                 <m.div
-    variants={footerItemVariants}
-    initial={shouldReduceMotion ? false : "hidden"}
-    whileInView="visible"
-    viewport={{ once: true, amount: 0.8 }}
-    className="flex flex-col gap-4 border-t border-border-soft py-6 sm:flex-row sm:items-center sm:justify-between"
->
+                    variants={footerItemVariants}
+                    initial={shouldReduceMotion ? false : "hidden"}
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.8 }}
+                    className="flex flex-col gap-4 border-t border-border-soft py-6 sm:flex-row sm:items-center sm:justify-between"
+                >
                     <p className="text-xs text-text-subtle">
                         © {currentYear} Anthony Akachukwu. All rights reserved.
                     </p>
