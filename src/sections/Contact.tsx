@@ -9,6 +9,7 @@ import {
 
 import SectionLabel from "../components/ui/SectionLabel";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { SiDevdotto } from "react-icons/si";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -74,6 +75,12 @@ function Contact() {
       value: "Explore my projects",
       href: "https://github.com/AnthonyAkachukwu",
       icon: FaGithub,
+    },
+    {
+      label: "DEV Community",
+      value: "Connect with me",
+      href: "https://dev.to/anthonyakachukwu",
+      icon: SiDevdotto,
     },
   ];
 

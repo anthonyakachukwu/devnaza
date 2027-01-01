@@ -1,6 +1,7 @@
 
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { SiDevdotto } from "react-icons/si";
 
 const currentYear = new Date().getFullYear();
 
@@ -24,6 +25,11 @@ const socialLinks = [
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/anthony-akachukwu/",
         icon: FaLinkedin,
+    },
+    {
+        label: "DEV Community",
+        href: "https://dev.to/anthonyakachukwu",
+        icon: SiDevdotto,
     },
     {
         label: "Email",
