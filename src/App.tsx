@@ -1,4 +1,5 @@
 
+import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import EngineeringApproach from "./sections/EngineeringApproach";
 import SelectedWorks from "./sections/SelectedWorks";
 import Footer from "./components/layout/Footer";
@@ -13,18 +14,22 @@ import Hero from "./sections/Hero";
 function App() {
   return (
     <>
-      <Navbar />
-      <main>
-        <Hero />
-        <SelectedWorks />
-        <About />
-        <TechStack />
-        <EngineeringApproach />
-        <Experience />
-        <Education />
-        <Contact />
-      </main>
-      <Footer />
+      <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">
+          <Navbar />
+          <main>
+            <Hero />
+            <SelectedWorks />
+            <About />
+            <TechStack />
+            <EngineeringApproach />
+            <Experience />
+            <Education />
+            <Contact />
+          </main>
+          <Footer />
+        </MotionConfig>
+      </LazyMotion>
     </>
   );
 }
