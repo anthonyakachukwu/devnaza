@@ -1,6 +1,45 @@
-
+import { m, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowDownRight, Code2, Layers3, Target } from "lucide-react";
 import SectionLabel from "../components/ui/SectionLabel";
+
+const contentVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+
+const principlesContainerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const principleVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    x: 20,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.55,
+      ease: "easeOut",
+    },
+  },
+};
 
 const principles = [
   {
@@ -24,19 +63,39 @@ const principles = [
 ];
 
 function About() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="about" className="section">
       <div className="container">
-        <SectionLabel>About me</SectionLabel>
+        <m.div
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.5 }}
+          variants={shouldReduceMotion ? undefined : contentVariants}
+        >
+          <SectionLabel>About me</SectionLabel>
+        </m.div>
 
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <div>
-            <h2 className="max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
+          <m.div
+            variants={shouldReduceMotion ? undefined : principlesContainerVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <m.h2
+              variants={shouldReduceMotion ? undefined : contentVariants}
+              className="max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl"
+            >
               From electronics engineering to{" "}
               <span className="text-accent">building for the web.</span>
-            </h2>
+            </m.h2>
 
-            <div className="mt-8 max-w-xl space-y-5 text-sm leading-8 text-text-muted">
+            <m.div
+              variants={shouldReduceMotion ? undefined : contentVariants}
+              className="mt-8 max-w-xl space-y-5 text-sm leading-8 text-text-muted"
+            >
 
               <p>
                 My background in Electronics and Computer Engineering shaped
@@ -57,24 +116,32 @@ function About() {
                 experienced developers, and build software that people
                 genuinely find useful.
               </p>
-            </div>
+            </m.div>
 
-            <a
+            <m.a
+              variants={shouldReduceMotion ? undefined : contentVariants}
               href="#contact"
               className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
             >
               Let's work together
               <ArrowDownRight size={16} />
-            </a>
-          </div>
+            </m.a>
+          </m.div>
 
-          <div className="space-y-4">
+          <m.div
+            variants={shouldReduceMotion ? undefined : principlesContainerVariants}
+            initial={shouldReduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="space-y-4"
+          >
             {principles.map((principle, index) => {
               const Icon = principle.icon;
 
               return (
-                <article
+                <m.article
                   key={principle.title}
+                  variants={shouldReduceMotion ? undefined : principleVariants}
                   className="surface grid rounded-xl border border-border-soft p-6 transition-colors hover:border-border"
                 >
                   <div className="flex items-start justify-between">
@@ -94,10 +161,10 @@ function About() {
                   <p className="mt-2 text-sm leading-7 text-text-muted">
                     {principle.description}
                   </p>
-                </article>
+                </m.article>
               );
             })}
-          </div>
+          </m.div>
         </div>
       </div>
     </section>
