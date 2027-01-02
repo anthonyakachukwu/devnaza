@@ -1,84 +1,164 @@
-# DevNaza Portfolio
+# Dev. Naza. — Personal Portfolio
 
-This is a modern, responsive developer portfolio built with React and Vite. It showcases skills, projects, and contact information in a clean, visually appealing layout.
+A personal developer portfolio showcasing my work, technical skills, engineering approach, and experience as a Frontend Engineer.
+
+## Screenshot
+
+<p align="center">
+    <img src="public/screenshot/portfolio-preview.png" width="96%" alt="Homepage Screenshot" />
+</p>
+
+**Live Website:** [devnaza.netlify.app](https://devnaza.netlify.app/)
+
+## Overview
+
+Dev. Naza. is a responsive, engineering-focused portfolio built to present my work, demonstrate my frontend development capabilities, and provide a simple way for recruiters, developers, and potential collaborators to connect with me.
+
+The redesign focuses on a clean editorial aesthetic, thoughtful interactions, accessible interfaces, and a consistent experience across screen sizes.
 
 ## Features
 
-- **Responsive Design:** Looks great on all devices.
-- **Component-Based:** Modular React components for easy maintenance.
-- **Dark/Light Theme Toggle:** Switch between light and dark modes.
-- **Project Showcase:** Displays projects with images and descriptions.
-- **Skills Section:** Categorized frontend, backend, and tools skills.
-- **Contact Form:** Simple form for visitors to reach out.
+- **Responsive Design:** Adaptable layouts for mobile, tablet, and desktop screens.
+- **Project Showcase:** Selected projects with descriptions, technologies, source code, and live demonstrations.
+- **Technical Toolkit:** Categorized presentation of core technologies and supporting tools.
+- **Engineering Approach:** An overview of my development principles and problem-solving practices.
+- **Experience & Education:** Professional background and academic qualifications.
+- **Scroll Animations:** Subtle entrance animations powered by Framer Motion.
+- **Reduced Motion Support:** Respects users' operating-system motion preferences.
+- **Contact Form:** Functional email communication through EmailJS.
+- **Social Integration:** Direct links to GitHub, LinkedIn, and DEV Community.
 
-## Demo
+## Tech Stack
 
-![Portfolio Screenshot](public/images/dev-naza-portfolio.png)
+| Technology | Purpose |
+|---|---|
+| React 19 | Component-based UI development |
+| TypeScript | Static typing and maintainability |
+| Vite | Development server and production build |
+| Tailwind CSS 4 | Utility-first styling |
+| Framer Motion | Interface and scroll animations |
+| Lucide React | Interface icons |
+| React Icons | Technology and brand icons |
+| EmailJS | Contact form integration |
+| ESLint | Code quality and linting |
 
-[View Live Demo](https://devnaza.netlify.app/)
+## Project Structure
+
+```text
+devnaza/
+├── public/
+│   ├── favicon.svg
+│   ├── logo.svg
+│   ├── logo-mark.svg
+│   └── ...
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── layout/
+│   │   └── ui/
+│   ├── data/
+│   ├── sections/
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── .env.example
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v16 or higher recommended)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
+- Node.js (LTS recommended)
+- npm
+- Git
 
 ### Installation
 
-1. **Clone the repository:**
-   ```sh
-   git clone https://github.com/AnthonyAkachukwu/devnaza.git
-   cd dev-naza
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/anthonyakachukwu/devnaza
    ```
-2. **Install dependencies:**
-   ```sh
+
+2. Navigate into the project directory:
+
+   ```bash
+   cd devnaza
+   ```
+
+3. Install dependencies:
+
+   ```bash
    npm install
-   # or
-   yarn install
    ```
-3. **Start the development server:**
-   ```sh
+
+4. Create a `.env` file in the project root and configure the EmailJS credentials:
+
+   ```env
+   VITE_EMAILJS_SERVICE_ID=your_service_id
+   VITE_EMAILJS_TEMPLATE_ID=your_template_id
+   VITE_EMAILJS_PUBLIC_KEY=your_public_key
+   ```
+
+5. Start the development server:
+
+   ```bash
    npm run dev
-   # or
-   yarn dev
    ```
-4. Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
 
-## Project Structure
+6. Open the local URL provided by Vite in your browser.
 
-```
-src/
-  components/      # Main layout and section components
-  ui/              # UI elements (buttons, cards, toggles, etc.)
-  assets/          # Images and static assets
-  App.jsx          # Main app component
-  main.jsx         # Entry point
-public/
-  images/          # Public images
-```
+## Available Scripts
 
-## Customization
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Runs TypeScript checks and creates a production build |
+| `npm run lint` | Runs ESLint |
+| `npm run preview` | Previews the production build locally |
 
-- Update your information, skills, and projects in the respective components and JSON files in `src/components/` and `src/ui/`.
-- Replace images in `public/images/` and `src/assets/images/` as needed.
+## Environment Variables
+
+The contact form requires the following EmailJS environment variables:
+
+| Variable | Description |
+|---|---|
+| `VITE_EMAILJS_SERVICE_ID` | EmailJS service identifier |
+| `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template identifier |
+| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key |
+
+Configure these variables in your local `.env` file and your deployment provider's environment settings.
+
+**Note:** Never commit your private environment configuration to version control.
 
 ## Deployment
 
-To build for production:
+The portfolio is deployed on Netlify.
 
-```sh
+**Production URL:** [https://devnaza.netlify.app](https://devnaza.netlify.app/)
+
+To generate a production build locally:
+
+```bash
 npm run build
-# or
-yarn build
 ```
 
-The output will be in the `dist/` folder. Deploy the contents of `dist/` to your preferred hosting service (e.g., Vercel, Netlify, GitHub Pages).
+The generated files are available in the `dist/` directory.
 
-## License
+## Connect With Me
 
-This project is licensed under the MIT License.
+**Anthony Akachukwu** — Frontend Engineer
+
+- **Portfolio:** [devnaza.netlify.app](https://devnaza.netlify.app/)
+- **GitHub:** [github.com/AnthonyAkachukwu](https://github.com/AnthonyAkachukwu)
+- **LinkedIn:** [linkedin.com/in/anthony-akachukwu](https://www.linkedin.com/in/anthony-akachukwu/)
+- **DEV Community:** [dev.to/anthonyakachukwu](https://dev.to/anthonyakachukwu)
+- **Email:** [simplyanthony007@gmail.com](mailto:simplyanthony007@gmail.com)
 
 ---
 
-Made with ❤️ by [Anthony Akachukwu](https://github.com/AnthonyAkachukwu)
+Built with curiosity, intention, and a commitment to thoughtful engineering.
